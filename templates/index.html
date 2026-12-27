@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ url_for('index') }}" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username <input name="username" value="{{ username }}" required maxlength="40" autocapitalize="none"></label>
+  <label>Secret key <input name="secret" type="password" required autocomplete="off"></label>
+  <label>Date <input name="day" type="date" value="{{ day }}" required></label>
+  <label>Entry <textarea name="text">{{ draft }}</textarea></label>
+  <div class="actions">
+    <button class="main" name="action" value="save">Save entry</button>
+    <button name="action" value="read">Read this day</button>
+    <button name="action" value="list">Show my dates</button>
+  </div>
+  <details>
+    <summary>Create a new diary</summary>
+    <label class="check"><input type="checkbox" name="new"> Create it with this username and key</label>
+    {% if invite_needed %}<label>Invite code <input name="invite" type="password"></label>{% endif %}
+  </details>
+  <p role="status">{{ message }}</p>
+  {% include "dates.html" %}
+</form>
+{% include "entries.html" %}
+{% endblock %}
